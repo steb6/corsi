@@ -35,10 +35,15 @@ CORSI = [
      "cartella": "Corso Fondamenti di elettronica ed elettrotecnica",
      "titolo": "Fondamenti di elettronica ed elettrotecnica",
      "classe": "Prima, indirizzo tecnico tecnologico", "extra": {}},
+    {"slug": "tecnologie-meccanica", "repo": "TecnologieApplicateSeconda", "script": "corso-meccanica/genera.py",
+     "cartella": "Corso Tecnologie applicate seconda - meccanica",
+     "titolo": "Scienze e tecnologie applicate · con meccanica",
+     "classe": "Seconda, grafica e comunicazione · nuova versione: moduli 3-6 su materiali, macchine da stampa, disegno tecnico, allestimento",
+     "extra": {}},
     {"slug": "tecnologie", "repo": "TecnologieApplicateSeconda",
      "cartella": "Corso Tecnologie applicate seconda",
-     "titolo": "Scienze e tecnologie applicate",
-     "classe": "Seconda, grafica e comunicazione", "extra": {}},
+     "titolo": "Scienze e tecnologie applicate · versione precedente",
+     "classe": "Seconda, grafica e comunicazione · la versione di prima, lasciata intatta per poterci tornare", "extra": {}},
     {"slug": "python", "repo": "Python3Superiore",
      "cartella": "Corso Python terza",
      "titolo": "Python",
@@ -91,7 +96,7 @@ def prepara_sorgente(corso):
         subprocess.run(["gh", "repo", "clone", f"steb6/{corso['repo']}", str(dest), "--", "-q"], check=True)
     generato = dest / corso["cartella"]
     shutil.rmtree(generato, ignore_errors=True)
-    r = subprocess.run([sys.executable, "corso/genera.py"], cwd=dest, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, corso.get("script", "corso/genera.py")], cwd=dest, capture_output=True, text=True)
     if r.returncode or not (generato / "INDICE.html").exists():
         sys.exit(f"genera.py di {corso['repo']} non riuscito:\n{r.stdout}\n{r.stderr}")
     return dest, generato
@@ -180,15 +185,18 @@ def pubblica_corso(chiave, corso, dest, generato):
 
 # Riquadro "Novità" mostrato all'ingresso (una volta per id; cambiare id quando si aggiungono novità)
 NOVITA = {
-    "id": "2026-11-17",
-    "titolo": "Novità del 17 novembre 2026",
+    "id": "2026-12-02",
+    "titolo": "Novità del 2 dicembre 2026",
     "voci": [
-        ("Scienze e tecnologie applicate",
-         "Slide un po' più descrittive: una o due frasi di spiegazione in più dove c'erano solo parole chiave, stesse slide."),
-        ("Scienze e tecnologie applicate",
-         "Esercizi, schede e verifiche più impegnativi (più passaggi, risposte motivate, una domanda finale più difficile) "
-         "e fattibili solo con foglio e penna: niente righello, matita, colori, tempere, colla, forbici o riviste. "
-         "Soluzioni e griglie di voto aggiornate."),
+        ("Scienze e tecnologie applicate · con meccanica",
+         "Nuova versione del corso. I moduli 1 e 2 restano uguali; i moduli 3-6 (settimane 9-25) ora parlano di meccanica "
+         "legata alla grafica: i materiali (carta, cartone, inchiostri e loro proprietà meccaniche), le macchine da stampa "
+         "(rulli, ingranaggi, rapporti, registro, offset e altri sistemi a confronto), disegno tecnico e packaging "
+         "(proiezioni, quote, sviluppo della scatola, fustella), allestimento (taglierina e leve, piegatura, brossura) "
+         "e un progetto finale su una confezione stampata. Sempre solo foglio e penna, con soluzioni e griglie di voto."),
+        ("Come tornare indietro",
+         "La versione di prima non è stata toccata: è ancora qui sotto, come \"versione precedente\", e si può continuare "
+         "a usarla. Se la nuova non convince, basta dirlo e il sito torna com'era."),
     ],
 }
 
